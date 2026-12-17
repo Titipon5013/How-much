@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #F7F5F0;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #111111;
+  --ink-muted: #52525B;
+  --brand-gold: #FACC15;
+  --money-green: #10B981;
+  --tax-red: #EF4444;
+  --border-hair: #E4E4E7;
+}
+
+body {
+  font-family: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+.font-display {
+  font-family: "Space Grotesk", "IBM Plex Sans Thai", sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-num {
+  font-family: "Space Grotesk", "IBM Plex Sans Thai", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.card-primary {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--ink-primary);
+  box-shadow: 3px 3px 0 #111111;
+}
+
+.btn-street {
+  border: 1.5px solid var(--ink-primary);
+  box-shadow: 3px 3px 0 #111111;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.btn-street:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #111111;
+}
+
+.btn-street:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111111;
+}
+
+/* Custom gold range slider */
+input[type="range"].gold-slider {
+  accent-color: #111111;
+}
