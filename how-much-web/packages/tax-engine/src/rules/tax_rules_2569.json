@@ -1,0 +1,70 @@
+{
+  "taxYear": 2569,
+  "version": "2569.1",
+  "brackets": [
+    { "min": 0, "max": 150000, "rate": 0 },
+    { "min": 150000, "max": 300000, "rate": 0.05 },
+    { "min": 300000, "max": 500000, "rate": 0.1 },
+    { "min": 500000, "max": 750000, "rate": 0.15 },
+    { "min": 750000, "max": 1000000, "rate": 0.2 },
+    { "min": 1000000, "max": 2000000, "rate": 0.25 },
+    { "min": 2000000, "max": 5000000, "rate": 0.3 },
+    { "min": 5000000, "max": null, "rate": 0.35 }
+  ],
+  "caps": {
+    "personal": 60000,
+    "spouseNoIncome": 60000,
+    "childRegular": 30000,
+    "childFrom2561": 60000,
+    "prenatalAndBirth": 60000,
+    "parentPerPerson": 30000,
+    "parentsMaxCount": 4,
+    "disabledCarePerPerson": 60000,
+    "socialSecurity": 10500,
+    "lifeInsurance": 100000,
+    "healthInsurance": 25000,
+    "lifeAndHealthGroup": 100000,
+    "parentHealthInsurance": 15000,
+    "spouseLifeInsurance": 10000,
+    "pvdOrGpfRate": 0.15,
+    "pvdOrGpfMax": 500000,
+    "annuityRate": 0.15,
+    "annuityMax": 200000,
+    "rmfRate": 0.3,
+    "rmfMax": 500000,
+    "nsfMax": 30000,
+    "retirementGroup": 500000,
+    "thaiEsgRate": 0.3,
+    "thaiEsgGroup": 300000,
+    "thaiEsgxFromLtf": 50000,
+    "homeLoanInterest": 100000,
+    "solarRooftop": 200000,
+    "visualArtPurchase": 100000,
+    "socialEnterprise": 100000,
+    "politicalDonation": 10000,
+    "donationCapRate": 0.1
+  },
+  "expenseRates": {
+    "combined40_1_and_40_2": { "rate": 0.5, "max": 100000 },
+    "INCOME_40_3": { "rate": 0.5, "max": 100000, "allowActual": true },
+    "INCOME_40_4": { "rate": 0, "max": 0, "allowActual": false },
+    "INCOME_40_5": { "rate": 0.3, "max": null, "allowActual": true },
+    "INCOME_40_6": { "rate": 0.3, "max": null, "allowActual": true },
+    "INCOME_40_7": { "rate": 0.6, "max": null, "allowActual": true },
+    "INCOME_40_8": { "rate": 0.6, "max": null, "allowActual": true }
+  },
+  "halfPercentRule": {
+    "minOtherIncome": 120000,
+    "rate": 0.005,
+    "exemptionThreshold": 5000
+  },
+  "smeTax": {
+    "vatThreshold": 1800000,
+    "vatWarningRatio": 0.85,
+    "brackets": [
+      { "min": 0, "max": 300000, "rate": 0 },
+      { "min": 300000, "max": 3000000, "rate": 0.15 },
+      { "min": 3000000, "max": null, "rate": 0.2 }
+    ]
+  }
+}
