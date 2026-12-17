@@ -1,0 +1,16 @@
+{
+  "name": "how-much-web",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun scripts/dev.ts",
+    "dev:api": "bun --cwd apps/api dev",
+    "dev:web": "bun --cwd apps/web dev",
+    "test": "bun test",
+    "build": "bun --cwd apps/web build",
+    "typecheck": "bun --cwd packages/tax-engine typecheck && bun --cwd apps/api typecheck && bun --cwd apps/web typecheck"
+  }
+}
