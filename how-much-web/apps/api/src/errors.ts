@@ -5,10 +5,6 @@ export type ErrorCode =
   | "BAD_REQUEST"
   | "VALIDATION_ERROR"
   | "NOT_FOUND"
-  | "CONFLICT"
-  | "RATE_LIMITED"
-  | "UPSTREAM_LLM_ERROR"
-  | "UPSTREAM_TIMEOUT"
   | "INTERNAL_ERROR";
 
 export interface APIErrorBody {
