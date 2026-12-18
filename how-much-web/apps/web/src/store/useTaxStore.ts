@@ -179,40 +179,6 @@ export function useTaxStore() {
     }));
   };
 
-  const applyParsedDraft = (
-    draftIncomes: IncomeItem[],
-    draftDeductions: Partial<DeductionsInput>
-  ) => {
-    setState((prev) => {
-      const hasComplexIncome =
-        draftIncomes.some((i) => i.type !== "INCOME_40_1") ||
-        draftIncomes.length > 2;
-
-      const salaryItem = draftIncomes.find(
-        (i) => i.type === "INCOME_40_1" && i.label.includes("เงินเดือน")
-      );
-      const bonusItem = draftIncomes.find(
-        (i) => i.type === "INCOME_40_1" && i.label.includes("โบนัส")
-      );
-      const totalWht = draftIncomes.reduce((s, i) => s + (i.withholdingTax || 0), 0);
-
-      return {
-        ...prev,
-        isExpandedMode: hasComplexIncome ? true : prev.isExpandedMode,
-        monthlySalary: salaryItem
-          ? Math.round(salaryItem.grossAnnual / 12)
-          : prev.monthlySalary,
-        annualBonus: bonusItem ? bonusItem.grossAnnual : 0,
-        quickWithholdingTax: totalWht,
-        incomes: draftIncomes.length > 0 ? draftIncomes : prev.incomes,
-        deductions: createDefaultDeductions({
-          ...prev.deductions,
-          ...draftDeductions,
-        }),
-      };
-    });
-  };
-
   const resetAll = () => {
     const fresh = createInitialState();
     setState(fresh);
@@ -258,7 +224,6 @@ export function useTaxStore() {
     updateDeduction,
     setIncomes,
     updateWhatIf,
-    applyParsedDraft,
     resetAll,
   };
 }

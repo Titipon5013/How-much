@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import { DeductionsAccordion } from "../components/input/DeductionsAccordion";
 import { FirstJobberForm } from "../components/input/FirstJobberForm";
 import { IncomeManager } from "../components/input/IncomeManager";
-import { NaturalInputBar } from "../components/input/NaturalInputBar";
 import { BrandHeader } from "../components/layout/BrandHeader";
 import { MobileStickyBar } from "../components/layout/MobileStickyBar";
 import { BreakevenModal } from "../components/planning/BreakevenModal";
@@ -21,7 +20,6 @@ export function TaxCalculatorPage() {
     updateDeduction,
     setIncomes,
     updateWhatIf,
-    applyParsedDraft,
     resetAll,
   } = useTaxStore();
 
@@ -40,8 +38,6 @@ export function TaxCalculatorPage() {
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* Left Column (55% -> 7/12) */}
           <div className="space-y-5 lg:col-span-7">
-            <NaturalInputBar onApplyDraft={applyParsedDraft} />
-
             {!state.isExpandedMode ? (
               <FirstJobberForm
                 monthlySalary={state.monthlySalary}
@@ -83,7 +79,6 @@ export function TaxCalculatorPage() {
 
                 <ScenarioDiffPanel
                   baselineInput={activeTaxInput}
-                  baselineResult={result}
                   whatIf={state.whatIf}
                   onUpdateWhatIf={updateWhatIf}
                 />
